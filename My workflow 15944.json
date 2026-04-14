@@ -1,0 +1,205 @@
+{
+  "name": "My workflow 15944",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1Eh228endzjUT-ZYwqFXdJWvpSE3IRbr1ONdzN5vkkGI",
+          "mode": "list",
+          "cachedResultName": "Social Media Workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Eh228endzjUT-ZYwqFXdJWvpSE3IRbr1ONdzN5vkkGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Eh228endzjUT-ZYwqFXdJWvpSE3IRbr1ONdzN5vkkGI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -208
+      ],
+      "id": "9d0b4ec0-b658-4050-a82a-b93649198a74",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "8qJwZw2xM6o4YmMi",
+          "name": "Google Sheets Trigger account 3503"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=System: \"You are a social media strategist with expertise in content adaptation\"\n\n  User: \"Analyze this article and create a summary that:\n  1. Captures the 3 most important insights\n  2. Includes any actionable advice or tips\n  3. Maintains the original tone and perspective\n  4. Highlights implications for the target audience\n  5. Stays under 200 words for social media adaptation \nArticle: {{ $json.newslinks }}\n  ",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -400,
+        -208
+      ],
+      "id": "103b8d5f-0382-4a04-9b47-7daef2917842",
+      "name": "Summarize Articles"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -48
+      ],
+      "id": "0fb643a4-f474-409b-a163-8fe3eb05107c",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Tu53sVoj8CEncE7g",
+          "name": "Google Gemini(PaLM) Api account 8755"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Assume the role of an industry expert and draft a LinkedIn post discussing key points from a news article relevant to artificial intelligence. The post should provide insightful analysis, connect with current industry trends, and encourage professional engagement or discussion. Highlight any notable implications for the industry. Since LinkedIn supports detailed posts, ensure it is informative and structured. Include a professional call to action. Here's a summary of the article:\n {{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -128,
+        -208
+      ],
+      "id": "aade0cc9-1dac-43f5-9192-c5536e928fb1",
+      "name": "Generate LinkedIn Post Content"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        -48
+      ],
+      "id": "a734507e-40a4-4160-8f0a-8dcae46778d5",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Tu53sVoj8CEncE7g",
+          "name": "Google Gemini(PaLM) Api account 8755"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "5Y7WkVZ7ba",
+        "text": "=[\n  {\n    \"text\": \"Here's a LinkedIn post drafted from the perspective of an industry expert, leveraging the IBM article summary:\\n\\n---\\n\\n**Subject: Generative AI: Beyond the Hype, Towards Responsible Enterprise Transformation**\\n\\nThe conversation around Generative AI is rapidly shifting from theoretical potential to practical, strategic imperative. A recent summary, drawing on insights from IBM, succinctly captures this evolution, highlighting both its immense promise and the critical responsibilities leaders must embrace.\\n\\nWe're past the \\\"what if\\\" phase; Gen AI is proving to be a game-changer, moving far beyond mere data analysis to *create* novel content – from nuanced text and robust code to compelling images and designs. This isn't merely about automating tasks; it's about unlocking new frontiers: from hyper-personalized customer experiences to rapidly accelerating R&D cycles and empowering employees to focus on higher-value, creative work. The potential for immense productivity boosts and unprecedented innovation across every industry sector is undeniable.\\n\\n**However, this transformative power comes with significant responsibilities.** As the summary rightly emphasizes, navigating challenges like data bias, intellectual property ownership, the risk of \\\"hallucinations\\\" (inaccurate or fabricated outputs), and establishing robust ethical governance frameworks are paramount. These aren't just technical hurdles; they are fundamental questions of trust, fairness, and long-term societal impact. For businesses, failing to address these proactively can lead to reputational damage, legal liabilities, and a loss of customer confidence.\\n\\n**Notable Implications for Industry Leaders:**\\n\\nThe core message is crystal clear: **adopting Generative AI is no longer optional; it's a strategic imperative for future competitiveness.** Companies that hesitate risk falling behind in innovation, efficiency, and customer engagement.\\n\\nTo truly succeed, leaders must prioritize **responsible deployment**. This means:\\n1.  **Robust Human Oversight:** AI is a powerful tool, but it's not a replacement for human judgment and ethical reasoning. Integrating human-in-the-loop processes is vital for validating outputs and guiding the AI's evolution.\\n2.  **A Data-Centric Approach:** The quality and diversity of your training data will directly impact the fairness and accuracy of your Gen AI models. Invest in data governance, cleansing, and curation.\\n3.  **Ethical Frameworks as Foundational Elements:** Don't bolt on ethics as an afterthought. Design your Gen AI strategy with principles of transparency, accountability, and fairness embedded from day one.\\n\\n**Actionable Tip for Today:** Start integrating Generative AI thoughtfully into enterprise workflows. Identify areas where it can augment human capabilities, accelerate tedious tasks, or spark new ideas. But always, always pair this with a focus on ethical guidelines and continuous monitoring to harness its transformative potential while diligently mitigating inherent risks.#GenerativeAI #AI #ArtificialIntelligence #DigitalTransformation #Innovation #EthicalAI #FutureOfWork #Leadership #TechTrends #IBMInsights\"\n  }\n]",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        224,
+        -208
+      ],
+      "id": "678041fd-6ab0-4e02-92ed-5ff6297f0bcd",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "5nEo05Rn5fxIoTZD",
+          "name": "LinkedIn account 2545"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Summarize Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Summarize Articles",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize Articles": {
+      "main": [
+        [
+          {
+            "node": "Generate LinkedIn Post Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate LinkedIn Post Content",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate LinkedIn Post Content": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a74e2eb9-8d4f-47e5-96a6-904383af89d7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "969257b09ad2942bbaff2e2288304f4969030574d109cdeca05bf11f630884df"
+  },
+  "id": "77E0Ezjxbtf7GMAW",
+  "tags": []
+}
