@@ -14,8 +14,9 @@ This project automates LinkedIn post creation using AI and n8n.
 - JavaScript
 
 ## 📸 Workflow Screenshot
-![Workflow](workflow.png)
-
+<img width="1901" height="949" alt="Automation workflow" src="https://github.com/user-attachments/assets/fc537783-fd3d-4050-9846-9fa8956dc106" />
+## output 
+<img width="720" height="868" alt="Screenshot (38)" src="https://github.com/user-attachments/assets/a5528f3d-75dc-453b-8687-fed254a780d0" />
 ## ⚙️ How to Use
 1. Import the `workflow.json` into n8n
 2. Configure API keys
@@ -24,6 +25,8 @@ This project automates LinkedIn post creation using AI and n8n.
 
 ## 📌 Use Case
 Automating social media posting using AI for consistency and productivity.
+Automation workflow
+
 
 ---
 
